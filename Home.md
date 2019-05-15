@@ -1,6 +1,6 @@
 Welcome to the dealii-adapter wiki! Here you can find information specific to coupling deal.II with preCICE.
 
-_The dealii-adapter including this wiki are new, please [give us your feedback!](https://www.precice.org/resources/#contact)_
+_The dealii-adapter including this wiki is new, please [give us your feedback!](https://www.precice.org/resources/#contact)_
 
 #### What is deal.II ?
 From their documentation: _deal.II is a C++ program library targeted at the computational solution_
