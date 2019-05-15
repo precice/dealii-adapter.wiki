@@ -1,6 +1,18 @@
-Welcome to the dealii-adapter wiki! Here you can find information specific to coupling deal.II with preCICE.
+Welcome to the dealii-adapter wiki! Here you can find information specific to coupling deal.II with preCICE. If you are looking for general information about deal.II or preCICE, have a look at the bottom of this page.
 
 _The dealii-adapter including this wiki is new, please [give us your feedback!](https://www.precice.org/resources/#contact)_
+
+## Start here
+
+1. [Build the deal.II adapter](https://github.com/precice/dealii-adapter/wiki/Building)
+2. Run a tutorial:
+   * [Tutorial for FSI with deal.II and OpenFOAM](https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-deal.II-and-OpenFOAM): Flow in a channel with an elastic flap, either perpendicular, or parallel to the flow and attached to a cylinder.
+
+3. What this program does
+
+4. Build your own adapter
+
+## General Information
 
 #### What is deal.II ?
 From their documentation: _deal.II is a C++ program library targeted at the computational solution_
@@ -11,9 +23,6 @@ _to the complex data structures and algorithms required._ A more extensive answe
 #### What is preCICE ?
 preCICE is a coupling library for partitioned multi-physics simulations on massively parallel systems. This includes several features like data mapping methods, parallel peer-to-peer communication, sophisticated coupling algorithms and many more. Comprehensive information are available on the [preCICE webpage](https://www.precice.org) and the [preCICE wiki](https://github.com/precice/precice/wiki).
 
-## Start here
+#### Aim of this adapter
 
-1. [Build the deal.II adapter](https://github.com/precice/dealii-adapter/wiki/Building)
-2. Run a tutorial:
-   * [Tutorial for FSI with deal.II and OpenFOAM](https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-deal.II-and-OpenFOAM): Flow in a channel with an elastic flap, either perpendicular, or parallel to the flow and attached to a cylinder.
-
+WIP
