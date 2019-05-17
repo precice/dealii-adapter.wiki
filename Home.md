@@ -2,13 +2,13 @@ Welcome to the dealii-adapter wiki! Here you can find information specific to co
 
 _The dealii-adapter including this wiki is new, please [give us your feedback!](https://www.precice.org/resources/#contact)_
 
-## Start here
+## Overview
 
 1. [Build the deal.II adapter](https://github.com/precice/dealii-adapter/wiki/Building)
 2. Run a tutorial:
    * [Tutorial for FSI with deal.II and OpenFOAM](https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-deal.II-and-OpenFOAM): Flow in a channel with an elastic flap, either perpendicular, or parallel to the flow and attached to a cylinder.
 
-3. What this program does
+3. [What this program does](https://github.com/precice/dealii-adapter/wiki/Solver-Details)
 
 4. Build your own adapter
 
@@ -25,4 +25,4 @@ preCICE is a coupling library for partitioned multi-physics simulations on massi
 
 #### Aim of this adapter
 
-WIP
+This adapter has two use cases: It provides a coupled structural solver, which could be used for FSI simulations steered by preCICE. Since the implemented theory is based on a purely linear approach, it is not suited for large displacements. Have a look in the [implemented solver details](https://github.com/precice/dealii-adapter/wiki/Solver-Details) for more information. The other use case is to provide an example of how to couple your own deal.II project with other solvers using preCICE. Have a look in the 'build your own adapter' section for details.
