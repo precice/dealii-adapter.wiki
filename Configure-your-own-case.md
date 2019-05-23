@@ -13,9 +13,14 @@ Boundary conditions are applied to specific mesh regions via boundary IDs. We ne
 
 1. Dirichlet boundaries, where a constant zero displacement is prescribed 
 
-2. Neumann boundaries, where traction acts on the surface. This is solely the coupling interface in our case
+2. Neumann boundaries, where a prescribed traction acts on the surface. This is solely the coupling interface in our case
 
 3. Boundaries without a specified condition (strictly speaking zero traction)   
 
- 
+Hence, the first task is the assignment of mesh IDs to the desired mesh region. This is done in the `make_grid()` function. In our case, we used the `colorized = true` option during the grid generation, which automatically assigns each side of our rectangle an individual boundary ID. But you could also iterate over all cells and ask for your own condition e.g. geometric conditions and set accordingly the boundary ID. Make sure you have only one boundary ID for the interface mesh in the end. If you have more than one, sum them up in a single ID in a second step as done at the end of the `make_grid()` function. The interface mesh ID is set globally in the parameter file (see below). 
+
+The interface mesh is assumed to be the only Neumann boundary. If you have other loads acting on the surface, you need to add it manually in the `assemble_rhs()` function. Constant volume loads (gravity) can be used and are switched off by default, since the tutorial cases don't need them. Have a look at the end of the `setup_system()` function for details.
+
+Similar to the collection of the interface mesh ID in a single boundary ID, you could sum up your Dirichlet boundaries in one ID. In this case, you could simply use the `clamped_mesh_id` as in the tutorial cases. If you want to set more specific Dirichlet boundaries e.g. in a specific direction, have a look at the bottom of the `assemble_rhs()` function. You need to modify the `interpolate_boundary_values()` function by e.g. choosing a different direction in the `fe.component_mask()`. The tutorials give an example for doing this in the out-of-plane direction. A detailed documentation is given in the [deal.II documentation](https://www.dealii.org/9.0.0/doxygen/deal.II/namespaceVectorTools.html#a9f3e3ae1396811f998cc35f94cbaa926). 
+A detailed documentation is    
 ## Parameter file
