@@ -55,8 +55,9 @@ subsection Material properties
 end
 ```
 This section defines the material properties. Mu and lambda are the [Lamé parameters](https://en.wikipedia.org/wiki/Lam%C3%A9_parameters) and related to the E- modulus and Poisson's ratio:
-![](http://www.sciweavers.org/download/Tex2Img_1558616488.png)        
+![](http://www.sciweavers.org/download/Tex2Img_1558616488.png)      
 ![](http://www.sciweavers.org/download/Tex2Img_1558616683.png)
+
 ```
 subsection Finite element system
     # Polynomial degree of the FE system
