@@ -22,5 +22,79 @@ Hence, the first task is the assignment of mesh IDs to the desired mesh region. 
 The interface mesh is assumed to be the only Neumann boundary. If you have other loads acting on the surface, you need to add it manually in the `assemble_rhs()` function. Constant volume loads (gravity) can be used and are switched off by default, since the tutorial cases don't need them. Have a look at the end of the `setup_system()` function for details.
 
 Similar to the collection of the interface mesh ID in a single boundary ID, you could sum up your Dirichlet boundaries in one ID. In this case, you could simply use the `clamped_mesh_id` as in the tutorial cases. If you want to set more specific Dirichlet boundaries e.g. in a specific direction, have a look at the bottom of the `assemble_rhs()` function. You need to modify the `interpolate_boundary_values()` function by e.g. choosing a different direction in the `fe.component_mask()`. The tutorials give an example for doing this in the out-of-plane direction. A detailed documentation is given in the [deal.II documentation](https://www.dealii.org/9.0.0/doxygen/deal.II/namespaceVectorTools.html#a9f3e3ae1396811f998cc35f94cbaa926). 
-A detailed documentation is    
+
 ## Parameter file
+This section gives additional information about the parameter file `parameters.prm`:
+```
+subsection Time
+    # End time
+    set End time              = 10
+
+    # Time step size
+    set Time step size        = 0.05
+
+    # Write results every x time steps
+    set Output interval       = 10
+
+    # Time integration scheme 
+    # 0 = forward, 1 = backward
+    set theta                 = 0.5
+end
+```
+The first subsection deals with specifications for time related settings. The output interval specifies, when simulation results are saved in an output file. In this example, the program will store the results every 10 time steps. Using a times step size of 0.05 seconds, a result file is written every 0.5 seconds. Theta is related to the time integration scheme, which is a one-step-theta method. Accordingly, its value can be chosen between 0 and 1, where 0 denotes an explicit forward Euler method and 1 denotes an implicit backward Euler method with each having first order accuracy. It is recommended to use theta to 0.5, which results in a second order accurate and energy conserving Crank-Nicolson scheme. If you prefer dissipative behavior, you need to choose theta greater than 0.5. Have a look in the [Solver details](https://github.com/precice/dealii-adapter/wiki/Solver-Details) for more information.
+```
+subsection Material properties
+    # mu (shear modulus)
+    set mu                   = 0.5e6
+
+    # lambda
+    set lambda               = 2e6
+
+    # density
+    set density              = 1000
+end
+```
+This section defines the material properties. Mu and lambda are the [Lamé parameters](https://en.wikipedia.org/wiki/Lam%C3%A9_parameters) and related to the E- modulus and Poisson's ratio:
+![](http://www.sciweavers.org/download/Tex2Img_1558616488.png)        
+![](http://www.sciweavers.org/download/Tex2Img_1558616683.png)
+```
+subsection Finite element system
+    # Polynomial degree of the FE system
+    set Polynomial degree   = 1
+
+    # Gauss quadrature order
+    set Quadrature order    = 3
+end
+```
+This section defines the Finite Element system. The polynomial degree is associated to the degree of the used shape functions. Since we couple our mesh and apply a constant traction per cell face, it is recommended to choose linear shape functions and increase the number of cells instead of the polynomial degree to achieve a higher accuracy. This will end up in more interface nodes and faces. If you find a way to interpolate the boundary values on a cell face in a conservative way, let us know. The qudrature order is simply the order of the applied Gauss quadrature. It should be at least higher than the polynomial degree.
+```
+subsection precice configuration
+    # Cases: FSI3 or PF for perpendicular flap
+    set Scenario            = FSI3
+
+    # Whether preCICE is used for coupling to another solver
+    set Enable precice      = false
+
+    # Name of the precice configuration file
+    set precice config-file = precice-config.xml
+
+    # Name of the participant in the precice-config.xml file
+    set Participant         = Solid
+
+    # Name of the node based coupling mesh in the precice-config.xml file
+    set Node mesh name      = Solid_nodes
+
+    # Name of the face based coupling mesh in the precice-config.xml file
+    set Face mesh name      = Solid_faces
+
+    # Name of the read data in the precice-config.xml file
+    set Read data name      = Force
+
+    # Name of the write data in the precice-config.xml file
+    set Write data name     = Displacement
+
+    # Boundary mesh ID of the coupling interface in deal.II
+    set Interface mesh ID   = 6
+end
+```
+This section defines preCICE related settings. The scenario parameter can be deleted for your own project and is just needed for the configuration of our tutorial cases. The other parameters are related to the `precice-config.xml` file. Have a look at the respective entry in the [preCICE wiki](https://github.com/precice/precice/wiki/Basic-Configuration#3-coupling-participants) for details. Make sure the names are the same as in the precice- config file. The interface mesh ID can be chosen nearly arbitrary. It obviously must not coincide with any clamped boundary.
