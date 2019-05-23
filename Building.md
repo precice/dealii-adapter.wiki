@@ -6,5 +6,5 @@ To build the adapter, follow the steps below:
 
 3. Build the dealii-adapter: First, clone this git repository `git clone https://github.com/precice/dealii-adapter.git`. Building is similar to the example programs, run `cmake -DDEAL_II_DIR=/path/to/deal.II .` for configuration. If you have set the variable `DEAL_II_DIR` globally, you could skip it in the command above. Afterwards, run `make` to build the adapter. By default, the adapter is built in debug mode. If you want to build a release version, use `make release`.
 
-4. Run the dealii-adapter: Copy the executable and parameter file (`parameters.prm`) in your target directory, e.g. the main simulation directory, where other participants (`Fluid` in this case) are located as well, and run the executable by `./coupled_elasto_dynamics`. Examples can be found in the [tutorial cases with OpenFOAM](https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-deal.II-and-OpenFOAM)
+To run the dealii-adapter, copy the executable and parameter file (`parameters.prm`) in your target directory, e.g. the main simulation directory, where other participants (`Fluid` in this case) are located as well, and run the executable by `./coupled_elasto_dynamics`. Examples cases can be found in the [tutorial cases with OpenFOAM](https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-deal.II-and-OpenFOAM).
   
