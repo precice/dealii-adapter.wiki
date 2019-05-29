@@ -37,3 +37,6 @@ Hence, we solve in each time step for the unknown velocity and update later on  
 The time dependent terms are assembled in the `assemble_rhs()` function in each time step. This is straightforward and comments have been added in the source code for more information. Part two of equation 2.3 is finally solved in the `solve()` function, before the displacement vector is updated in the `update_displacement()` function (part one of eq. 2.3). 
 
 ## Capability 
+This program is designed for single core and single thread computations. If you like to change the source code for parallel computations, have a look at the [step-17](https://www.dealii.org/9.0.0/doxygen/deal.II/step_17.html) tutorial program, which shows, how this can be done by using PETSc.
+
+Furthermore, this section should point out, that the underlying physical description of structural mechanics is not suitable for large deformations and large rotations. The reason is simply the linear measurement of strains, which are only valid for small deviations. Rigid body rotations lead already to an indicated artificial strain. Due to this, the structure usually gets bigger and a small rotation assumption is violated. Hence, a linear strain measure is typically used for rotations smaller than 6°. If you like to extend the solver to a geometrical nonlinear model, have a look in the open issue on this.
