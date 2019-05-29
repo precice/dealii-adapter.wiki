@@ -1,7 +1,7 @@
 Since deal.II is a library and you are free to implement your own stuff, this section provides details about the implemented solver analogous to the commented tutorial programs in deal.II. In case you want to modify this solver or use it for your own project, the mathematical aspects should help you start. In case you want to know more about capability of the implemented model, have a look in the section below. 
 
 ## Mathematical Aspects
-This program was built on the [step-8 tutorial program](https://www.dealii.org/9.0.0/doxygen/deal.II/step_8.html) of the deal.II library, which deals with linear elastostatics. A lot of aspects are already explained there. However, this program deals with linear elastodynamics. Therefore, we need to consider inertial effects. Our starting equation read as follows:
+This program was built on the [step-8 tutorial program](https://www.dealii.org/9.0.0/doxygen/deal.II/step_8.html) of the deal.II library, which deals with linear elastostatics. A lot of aspects are already explained there. However, this program deals with linear elastodynamics. Therefore, we need to consider inertial effects. Our starting equation, which is basically the Navier-Cauchy equation, read as follows:
 
 ![Field equation](https://user-images.githubusercontent.com/33414590/58467455-fbdb0800-813b-11e9-8dfa-26d6a4c7fc95.png)
 Where u is the displacement field, rho the material density, b the body forces and sigma the stress tensor, which is related to the linear strain measure epsilon via the fourth order elasticity tensor C. Equation 1.1 needs to be satisfied in the whole domain Omega and we apply the following boundary conditions:
@@ -13,7 +13,11 @@ Here, the first boundary condition is applied to the Dirichlet boundary Gamma_u 
 
 ![IC](https://user-images.githubusercontent.com/33414590/58469388-b02a5d80-813f-11e9-8ddc-e2726ebf7998.png)
 
-Both initial values are chosen to be zero, but you are free to choose them differently according to your problem.
+Both initial values are chosen to be zero, but you are free to choose them differently according to your problem. The material is assumed as isotropic and fully thus fully described by the Lamé coefficients:
+![ECT](https://user-images.githubusercontent.com/33414590/58573770-b5220680-823e-11e9-8c96-93e5f2387608.png)
+Where 1 and I are the second and fourth order unit tensors respectively. Finally, the weak formulation of equation 1.1 is given as
+![WKF](https://user-images.githubusercontent.com/33414590/58573844-e26eb480-823e-11e9-8da7-95f61b8ce836.png)
+
 ### Discretization
 Discretization in space is obviously done using Finie Elements. By default, linear shape functions are applied, but you are free to specify the polynomial degree in the `parameters.prm` file. However, since the boundary conditions (eq. 1.2) are assumed to be constant per cell face, linear shape functions are recommended. More details about the Finite Element discretization are available in the step-8 tutorial description (see link above). The following section focuses on the time discretization. Therefore, the governing second order differential equation is transformed, similar to a state space model, in two first order equations:
  
