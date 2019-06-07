@@ -10,7 +10,7 @@ _The dealii-adapter including this wiki is new, please [give us your feedback!](
 
 3. [What this program does](https://github.com/precice/dealii-adapter/wiki/Solver-Details)
 
-4. Build your own adapter
+4. [Build your own adapter](https://github.com/precice/dealii-adapter/wiki/Build-your-own-adapter)
 
 5. [Configure this adapter for your own case](https://github.com/precice/dealii-adapter/wiki/Configure-your-own-case)
 
