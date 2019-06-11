@@ -9,7 +9,7 @@ preCICE uses a black-box coupling approach, which means the solver only need to 
 For every multi-physical coupling, proper coupling data needs to be exchanged between all participants. In our example case, the `Fluid` participant calculates forces (per cell face), which are passed to the `Solid` participant. Using the forces for the structural calculations, the `Solid` participant calculates displacements, which are then passed back to the `Fluid` participant. As outlined above, preCICE needs coordinates of the data points you want to exchange. Since the forces live on the cell faces and the displacements live on the cell vertices, we define two coupling meshes in this example: A face based mesh for the forces: Fluid -> Solid and a vertex based mesh for the displacements: Solid -> Fluid. This is not necessarily the case and depends on your spatial discretization method and the coupling data. If both data sets live on the same mesh element, defining one mesh would be sufficient.
 
 # Step-by-step guidance
-This guideline can be used to couple your own code using preCICE.
+This guideline can be used to couple your own code using preCICE. All code snippets have been taken from the [coupled_elasto_dynamics.cc](https://github.com/precice/dealii-adapter/blob/master/coupled_elasto_dynamics.cc) file. 
 ## Step 1: Prepare your solver
 As a first preparation step, you need to include the preCICE library headers, which is simply the SolverInterface.hpp
 
@@ -22,7 +22,7 @@ The preCICE API is explained in the source code.[source code](https://github.com
 The API is located in `precice::SolverInterface`, and its constructor requires the participant's name, and the rank and size of the current thread. Since it is typically for deal.II, to create a class for each code and call the `run()` function so start the simulation, the `precice::SolverInterface` object is generated in the constructor of the `CoupledElastoDynamics` class. Once the basic preCICE interface is set up, we can steer the behaviour of preCICE.
 
 ## Step 3: Initialize preCICE
-If you look at the structure of the `run()` function, it looks quite similar to familiar deal.II code. The first obvious difference is the `initialize_precice()` function, which initializes all preCICE related things.
+Initializing preCICE is done in the respective `initialize_precice()` function, which is located in the `run()` function. Here, the configuration file is read and the number of interface nodes and the interface coordinates are passed to preCICE. Have a look in the source code and the comments for the implementation. Depending on the location of your coupling data (cf. fluid-structure section), you might be able to copy this function completely. Note: In order to exchange data between participants, preCICE needs to know, which data is actually in the data array. Therefore, the data names in the `precice-config.xml` are converted to preCICE specific IDs. Make sure the naming in the respective functions is the same in the source code and in the configuration file e.g. if you name the coupling data force `Force` in your `precice-config.xml`, you need to pass the same naming `Force` in the `getDataID(Force,...)` function.
 
 ## Step 4: Modify time loop
 Coupled problems are usually time dependent. We set up a separate `Time` class, which handles all time related tasks. 
