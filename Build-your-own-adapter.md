@@ -31,7 +31,9 @@ Note 2: Several declarations for preCICE related functions or variables have bee
 Note 3: Apart from the coordinates of the data points, we need to pass the number of data points to preCICE. In case of the interface faces, this step is included at the end of the `make_grid()` function, where the boundary_IDs are set as well, in order to avoid code duplication.
 
 Note 4: For each information you want to pass to preCICE, you need to provide the information in a specific data format. Therefore, all vector components need to be listed in an array as shown in the following example. Think of the data coordinates: Each coordinate is a `dim` dimensional vector with v1 = [x1; y1; z1] , v2 = [x2; y2; z2] ...
-For preCICE, all components are collected in a single array and arranged like: coordinates = [x1 y1 z1 x2 y2 z2 x3...]
+For preCICE, all components are collected in a single array and arranged like: coordinates = [x1 y1 z1 x2 y2 z2 x3...].
+
+Note 5: We need to use the same order for our coupling data, in which we pass the coordinates to preCICE. Further information are mentioned in the next step.
 
 ## Step 4: Modify the time loop
 Coupled problems are usually time dependent. We set up a separate `Time` class, which handles all time related tasks. preCICE uses specific functions in the time loop, which steer the simulation. Therefore, have a look at the following simplified basic version of our example program: 
@@ -52,3 +54,10 @@ Coupled problems are usually time dependent. We set up a separate `Time` class, 
          output_results(time.get_timestep()); // store result files as usual
      }
 ```
+This time loop would be suited for an explicit coupling. 
+
+`assemble_rhs()`:
+Since now the coupling data is time dependent, you need to assemble parts of your matrices/vectors in every time step, depending on your coupling problem/implementation. In most of the cases and in our example, this will be the rhs of the equations. We obtain coupling data (depending on your preCICE configuration) before the first step and at the end of each time step. The function `assemble_rhs()` uses the coupling data, namely forces per cell face, to rebuild the rhs vector. How to apply coupling data is strongly problem dependent. In our case, we use a face quadrature to apply a Neumann boundary condition. Have a look in the source code for the implementation. In addition to Note 5 (previous step), make sure to stay consistent between the extraction of the face coordinates and the reading of the force data (named `precice_forces` in the source code). In the example this is ensured by iterating in the same way over all cells by using the same `cell_iterator()`.
+
+`advance_precice()`: 
+After we computed a time step, we want to exchange data with other participants. This is done in the `advance_precice()` function. In the beginning we provide our coupling data, displacements in the example, and obtain coupling data after calling `precice.advance(time.get_delta_t())`. This function will be the same in most of the adapters. But in order to provide your coupling data, you need to extract the coupling data from your global solution vector - again in a consistent order with the data coordinates you passed to preCICE in the `initialize_precice()` function. We wrote an additional function called `extract_relevant_displacements` for this task. If you have the same data structure for your global solution vector, you should be able to use a similar approach for your project.  
