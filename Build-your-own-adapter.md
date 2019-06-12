@@ -94,7 +94,6 @@ The steps 1-5 are sufficient for an explicit coupling. In many cases, an implici
          if(precice.isTimestepComplete())
              output_results(time.get_timestep());
      }
-
 ```
 The two functions `save_old_state()` and `reload_old_state()` copy the time dependent variables and reload them later. Note, that we don't simply use the 'old' variables to reload the older state, since we additionally want to support subcycling, where one participant e.g. solid, computes multiple solver time steps during a coupling time step. The time loop structure for implicit couplings will probably be the same in your own project. 
 
