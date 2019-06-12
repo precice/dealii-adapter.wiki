@@ -60,4 +60,42 @@ This time loop would be suited for an explicit coupling.
 Since now the coupling data is time dependent, you need to assemble parts of your matrices/vectors in every time step, depending on your coupling problem/implementation. In most of the cases and in our example, this will be the rhs of the equations. We obtain coupling data (depending on your preCICE configuration) before the first step and at the end of each time step. The function `assemble_rhs()` uses the coupling data, namely forces per cell face, to rebuild the rhs vector. How to apply coupling data is strongly problem dependent. In our case, we use a face quadrature to apply a Neumann boundary condition. Have a look in the source code for the implementation. In addition to Note 5 (previous step), make sure to stay consistent between the extraction of the face coordinates and the reading of the force data (named `precice_forces` in the source code). In the example this is ensured by iterating in the same way over all cells by using the same `cell_iterator()`.
 
 `advance_precice()`: 
-After we computed a time step, we want to exchange data with other participants. This is done in the `advance_precice()` function. In the beginning we provide our coupling data, displacements in the example, and obtain coupling data after calling `precice.advance(time.get_delta_t())`. This function will be the same in most of the adapters. But in order to provide your coupling data, you need to extract the coupling data from your global solution vector - again in a consistent order with the data coordinates you passed to preCICE in the `initialize_precice()` function. We wrote an additional function called `extract_relevant_displacements` for this task. If you have the same data structure for your global solution vector, you should be able to use a similar approach for your project.  
+After we computed a time step, we want to exchange data with other participants. This is done in the `advance_precice()` function. In the beginning we provide our coupling data, displacements in the example, and obtain coupling data after calling `precice.advance(time.get_delta_t())`. This function will be the same in most of the adapters. But in order to provide your coupling data, you need to extract the coupling data from your global solution vector - again in a consistent order with the data coordinates you passed to preCICE in the `initialize_precice()` function. We wrote an additional function called `extract_relevant_displacements` for this task. If you have the same data structure for your global solution vector, you should be able to use a similar approach for your project.
+
+## Step 5: Terminating preCICE
+After all time steps have been computed, the function `finalize()` is used to free relevant data structures and close the communication channel.
+
+## Step 6: Support implicit coupling
+The steps 1-5 are sufficient for an explicit coupling. In many cases, an implicit coupling is desired. Therefore, we need to save the time dependent data before we start recomputing it and reload it later, if we have not yet reached a certain convergence criterion. This leads to two additional functions wrapped around an if-statement in the time loop:
+```
+     while(precice.isCouplingOngoing() &&
+           time.get_timestep() < time.get_n_timesteps())
+     {
+         time.increment();
+
+         if (precice.isActionRequired(precice::constants::actionWriteIterationCheckpoint())){
+             save_old_state();
+             precice.fulfilledAction(precice::constants::actionWriteIterationCheckpoint());
+         }
+
+         assemble_rhs();
+
+         solve();
+
+         update_displacement();
+
+         advance_precice();
+
+         if (precice.isActionRequired(precice::constants::actionReadIterationCheckpoint())){
+             reload_old_state();
+             precice.fulfilledAction(precice::constants::actionReadIterationCheckpoint());
+         }
+
+         if(precice.isTimestepComplete())
+             output_results(time.get_timestep());
+     }
+
+```
+The two functions `save_old_state()` and `reload_old_state()` copy the time dependent variables and reload them later. Note, that we don't simply use the 'old' variables to reload the older state, since we additionally want to support subcycling, where one participant e.g. solid, computes multiple solver time steps during a coupling time step. The time loop structure for implicit couplings will probably be the same in your own project. 
+
+Your adapter is now ready for most of the preCICE features. For nearest-projection mappings, mesh connectivity needs to be provided additionally. An idea of how this could be implemented will be soon available in our issues.  
