@@ -35,8 +35,10 @@ For preCICE, all components are collected in a single array and arranged like: c
 
 Note 5: We need to use the same order for our coupling data, in which we pass the coordinates to preCICE. Further information are mentioned in the next step.
 
+Note 6: On several code sections, you will find an if-statement for the `enable precice` option. This has been introduced to allow the user preliminary computations without preCICE. A constant value can be set to compute simple testcases and e.g. have a look at the grid. Feel free to simply ignore this for your own adapter.
+
 ## Step 4: Modify the time loop
-Coupled problems are usually time dependent. We set up a separate `Time` class, which handles all time related tasks. preCICE uses specific functions in the time loop, which steer the simulation. Therefore, have a look at the following simplified basic version of our example program: 
+Coupled problems are usually time dependent. We set up a separate `Time` class, which handles all time related tasks. preCICE uses specific functions in the time loop, which steer the simulation. The time loop is located in the 'compute_timesteps()` function. The relevant loop for our purpose is the `enable_precice = true` loop. `Therefore, have a look at the following simplified basic version of our example program: 
 ```
      while(precice.isCouplingOngoing() &&
            time.get_timestep() < time.get_n_timesteps())  // ask preCICE for the coupling process
