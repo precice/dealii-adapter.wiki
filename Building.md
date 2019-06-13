@@ -1,6 +1,6 @@
 To build the adapter, follow the steps below:
 
-1. Download and compile deal.II. A detailed installation instruction is given in the [installation section of the deal.II webpage](https://www.dealii.org/current/readme.html). If you are familiar with CMake and want to stay in sync with the recent development version, you can clone directly the [git repository](https://github.com/dealii/dealii) and follow the steps in the README there.
+1. Download and compile deal.II (version 9.1 is known to work). A detailed installation instruction is given in the [installation section of the deal.II webpage](https://www.dealii.org/current/readme.html). If you are familiar with CMake and want to stay in sync with the recent development version, you can clone directly the [git repository](https://github.com/dealii/dealii) and follow the steps in the README there.
 
 2. Download and compile preCICE. A detailed installation instruction is given in the [building section of the preCICE wiki](https://github.com/precice/precice/wiki/Building:-Using-CMake). On debian-like systems, you could directly [download and install debian packages](https://github.com/precice/precice/releases/latest).
 
