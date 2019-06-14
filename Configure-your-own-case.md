@@ -1,10 +1,10 @@
 If you like to setup your own FSI simulation using the provided dealii-adapter, this section should help you to configure the source code file `coupled_elasto_dynamics.cc` and the parameter file `parameters.prm`. Before you start, have a look in the [capability section of our wiki](https://github.com/precice/dealii-adapter/wiki/Solver-Details#capability) to make sure the implemented physics are suitable for your FSI simulation.
 
-In order to change your geometry and set appropriate boundary conditions, you need to modify the `coupled_elasto_dynamics.cc` file. The file `parameters.prm` is used to set certain properties e.g. material properties, numerical properties or preCICE related properties.
+In order to change your geometry and set appropriate boundary conditions, you need to modify the `coupled_elasto_dynamics.cc` file. The file `parameters.prm` is used to set certain properties e.g. material properties, numerical properties or preCICE-related properties.
 
 ## Source code file
 ### Grid generation
-Similar to the deal.II tutorial cases, the grid is generated in a function called `make_grid()`, which is called in the beginning of the `run()` function. There are a bunch of options to construct the mesh inside this function, which are extensively described in the deal.II documentation: If your geometry is rather simple e.g. a shell or a sphere, have a look at the [GridGenerator class](https://www.dealii.org/9.0.0/doxygen/deal.II/namespaceGridGenerator.html) in the documentation. If you have complex geometries, you might want to create your mesh with external software and load the geometry file in the source code file. In this case, have a look at the [GridIn class](https://www.dealii.org/9.0.0/doxygen/deal.II/classGridIn.html). The documentation also provides a list of supported mesh file formats. 
+Similar to the deal.II tutorial cases, the grid is generated in a function called `make_grid()`, which is called in the beginning of the `run()` function. There are a bunch of options to construct the mesh inside this function, which are extensively described in the deal.II documentation: If your geometry is rather simple (e.g. a shell or a sphere), have a look at the [GridGenerator class](https://www.dealii.org/9.0.0/doxygen/deal.II/namespaceGridGenerator.html) in the documentation. If you have complex geometries, you might want to create your mesh with external software and load the geometry file in the source code file. In this case, have a look at the [GridIn class](https://www.dealii.org/9.0.0/doxygen/deal.II/classGridIn.html). The documentation also provides a list of supported mesh file formats. 
 
 In our case, we configured the source code file for two [tutorial cases](https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-deal.II-and-OpenFOAM). Hence, there is additionally an `if` condition in the `make_grid()` function, which asks for the chosen tutorial case. Since both cases have a rectangular grid, we generate our mesh by using the `subdivided_hyper_rectangle()` function. Moreover, the [deal.II tutorial programs](https://www.dealii.org/9.0.0/doxygen/deal.II/Tutorial.html) provide various examples for the grid generation.
 
@@ -41,7 +41,7 @@ subsection Time
     set theta                 = 0.5
 end
 ```
-The first subsection deals with specifications for time related settings. The output interval specifies, when simulation results are saved in an output file. In this example, the program will store the results every 10 time steps. Using a times step size of 0.05 seconds, a result file is written every 0.5 seconds. Theta is related to the time integration scheme, which is a one-step-theta method. Accordingly, its value can be chosen between 0 and 1, where 0 denotes an explicit forward Euler method and 1 denotes an implicit backward Euler method with each having first order accuracy. It is recommended to use theta to 0.5, which results in a second order accurate and energy conserving Crank-Nicolson scheme. If you prefer dissipative behavior, you need to choose theta greater than 0.5. Have a look in the [Solver details](https://github.com/precice/dealii-adapter/wiki/Solver-Details) for more information.
+The first subsection deals with specifications for time related settings. The output interval specifies, when simulation results are saved in an output file. In this example, the program will store the results every 10 time steps. Using a time step size of 0.05 seconds, a result file is written every 0.5 seconds. Theta is related to the time integration scheme, which is a one-step-theta method. Accordingly, its value can be chosen between 0 and 1, where 0 denotes an explicit forward Euler method and 1 denotes an implicit backward Euler method with each having first order accuracy. It is recommended to use theta to 0.5, which results in a second order accurate and energy-conserving Crank-Nicolson scheme. If you prefer dissipative behavior, you need to choose theta greater than 0.5. Have a look in the [Solver details](https://github.com/precice/dealii-adapter/wiki/Solver-Details) for more information.
 ```
 subsection Material properties
     # mu (shear modulus)
@@ -70,7 +70,7 @@ subsection Finite element system
     set Quadrature order    = 3
 end
 ```
-This section defines the Finite Element system. The polynomial degree is associated to the degree of the used shape functions. Since we couple our mesh and apply a constant traction per cell face, it is recommended to choose linear shape functions and increase the number of cells instead of the polynomial degree to achieve a higher accuracy. This will end up in more interface nodes and faces. If you find a way to interpolate the boundary values on a cell face in a conservative way, let us know. The qudrature order is simply the order of the applied Gauss quadrature. It should be at least higher than the polynomial degree.
+This section defines the Finite Element system. The polynomial degree is associated to the degree of the used shape functions. Since we couple our mesh and apply a constant traction per cell face, it is recommended to choose linear shape functions and increase the number of cells instead of the polynomial degree to achieve a higher accuracy. This will end up in more interface nodes and faces. If you find a way to interpolate the boundary values on a cell face in a conservative way, let us know. The quadrature order is simply the order of the applied Gauss quadrature. It should be at least higher than the polynomial degree.
 ```
 subsection precice configuration
     # Cases: FSI3 or PF for perpendicular flap
@@ -85,10 +85,10 @@ subsection precice configuration
     # Name of the participant in the precice-config.xml file
     set Participant         = Solid
 
-    # Name of the node based coupling mesh in the precice-config.xml file
+    # Name of the node-based coupling mesh in the precice-config.xml file
     set Node mesh name      = Solid_nodes
 
-    # Name of the face based coupling mesh in the precice-config.xml file
+    # Name of the face-based coupling mesh in the precice-config.xml file
     set Face mesh name      = Solid_faces
 
     # Name of the read data in the precice-config.xml file
@@ -101,4 +101,4 @@ subsection precice configuration
     set Interface mesh ID   = 6
 end
 ```
-This section defines preCICE related settings. The scenario parameter can be deleted for your own project and is just needed for the configuration of our tutorial cases. The other parameters are related to the `precice-config.xml` file. Have a look at the respective entry in the [preCICE wiki](https://github.com/precice/precice/wiki/Basic-Configuration#3-coupling-participants) for details. Make sure the names are the same as in the precice- config file. The interface mesh ID can be chosen nearly arbitrary. It obviously must not coincide with any clamped boundary.
+This section defines preCICE-related settings. The scenario parameter can be deleted for your own project and is just needed for the configuration of our tutorial cases. The other parameters are related to the `precice-config.xml` file. Have a look at the respective entry in the [preCICE wiki](https://github.com/precice/precice/wiki/Basic-Configuration#3-coupling-participants) for details. Make sure the names are the same as in the `precice-config.xml`. The interface mesh ID can be chosen nearly arbitrary, but it must not coincide with any clamped boundary.
