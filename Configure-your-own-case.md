@@ -55,10 +55,12 @@ subsection Material properties
 end
 ```
 This section defines the material properties. Mu and lambda are the [Lamé parameters](https://en.wikipedia.org/wiki/Lam%C3%A9_parameters) and related to the E- modulus and Poisson's ratio:
+<!---
+\lambda = \frac{\nu E}{(1+\nu)(1-2\nu)}\;\;\;\;\;\;\;\;
+\mu = G = \frac{E}{2(1+\nu)}
+--->
 
-
-![](http://www.sciweavers.org/download/Tex2Img_1558616488.png)      
-![](http://www.sciweavers.org/download/Tex2Img_1558616683.png)
+![equation](https://user-images.githubusercontent.com/33414590/59502469-1d5b2400-8e9e-11e9-899b-d3d3378f6762.png)
 
 
 ```
