@@ -12,8 +12,12 @@ To build the adapter, follow the steps below:
 
    ```cmake -DDEAL_II_DIR=/path/to/deal.II .``` 
 
-   for configuration, where `DEAL_II_DIR` points to your installation (not source) directory. If you have set the variable `DEAL_II_DIR` globally, you could skip it in the command above. Afterwards, run `make` to build the adapter. By default, the adapter is built in debug mode. 
-If you want to build a    release version, use `make release`.
+   for configuration, where `DEAL_II_DIR` points to your installation (not source) directory. If you have set the variable `DEAL_II_DIR` globally, you could skip it in the command above. Afterwards, run `make` to build the adapter. By default, the adapter is built with a 2D example in debug mode. 
+If you want to build a release version, use `make release`. If you want to run a 3D example (quasi 2D, meaning the  out-of-plane direction is clamped, but we use real cells for the calculation), you can define this using cmake:
+
+   ```cmake -DDEAL_II_DIR=/path/to/deal.II -DDIM=3 .``` 
+
+Note that you need to run `make distclean` if you switch from one to another dimension in order to overwrite the dimension value.
 
 To run the deal.II adapter, copy the executable and parameter file (`parameters.prm`) in your target directory, e.g. `Solid`. Afterwards, create an output directory called `dealii_output`, where this programs stores its simulation result files, and run the executable by:
 ```
