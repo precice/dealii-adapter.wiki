@@ -4,10 +4,11 @@ To build the adapter, follow the steps below:
 
 2. Download and compile preCICE. A detailed installation instruction is given in the [building section of the preCICE wiki](https://github.com/precice/precice/wiki/Building:-Using-CMake). On debian-like systems, you could directly [download and install debian packages](https://github.com/precice/precice/releases/latest).
 
-3. Build the dealii-adapter: First, clone this git repository 
+3. Build the dealii-adapter: First, clone the git repository
    ```
-   git clone https://github.com/precice/dealii-adapter.git .
-   ``` 
+   git clone --branch=master https://github.com/precice/dealii-adapter.git .
+   ```
+   Omit the `--branch=master` if you selected the `develop` version in step2.  
    Building is similar to the example programs, run 
 
    ```cmake -DDEAL_II_DIR=/path/to/deal.II .``` 
