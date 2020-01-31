@@ -77,7 +77,7 @@ The steps 1-5 are sufficient for an explicit coupling. In many cases, an implici
 
          if (precice.isActionRequired(precice::constants::actionWriteIterationCheckpoint())){
              save_old_state();
-             precice.fulfilledAction(precice::constants::actionWriteIterationCheckpoint());
+             precice.markActionFulfilled(precice::constants::actionWriteIterationCheckpoint());
          }
 
          assemble_rhs();
@@ -90,10 +90,10 @@ The steps 1-5 are sufficient for an explicit coupling. In many cases, an implici
 
          if (precice.isActionRequired(precice::constants::actionReadIterationCheckpoint())){
              reload_old_state();
-             precice.fulfilledAction(precice::constants::actionReadIterationCheckpoint());
+             precice.markActionFulfilled(precice::constants::actionReadIterationCheckpoint());
          }
 
-         if(precice.isTimestepComplete())
+         if(precice.isTimeWindowComplete())
              output_results(time.get_timestep());
      }
 ```
