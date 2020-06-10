@@ -27,4 +27,4 @@ preCICE is a coupling library for partitioned multi-physics simulations on massi
 
 #### Aim of this adapter
 
-This adapter has two use cases: On the one hand, it provides a coupled structural solver, which could be used for FSI simulations steered by preCICE. Since the implemented theory is based on a purely linear approach, it is not suited for large displacements. Have a look in the [implemented solver details](https://github.com/precice/dealii-adapter/wiki/Solver-Details) for more information. On the other hand, it serves as an example of how to couple your own deal.II project with other solvers using preCICE. Have a look in the 'build your own adapter' section for more details.
+This adapter has two use cases: On the one hand, it provides coupled structural solvers, which could be used for FSI simulations steered by preCICE. On the other hand, it serves as an example of how to couple your own deal.II project with other solvers using preCICE. Have a look in the 'build your own adapter' section for more details.
