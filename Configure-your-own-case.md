@@ -1,6 +1,6 @@
-If you like to setup your own FSI simulation using the provided dealii-adapter, this section should help you to configure the source code and the parameter file. Before you start, have a look in the [capability section of our wiki](https://github.com/precice/dealii-adapter/wiki/Solver-Details#capability) to make sure the implemented physics are suitable for your FSI simulation.
+If you like to setup your own FSI simulation using the provided dealii-adapter, this section should help you to configure the source code and the parameter file.
 
-In order to change your geometry and set appropriate boundary conditions, you need to modify the source file. The file `parameters.prm` is used to set certain properties e.g. material properties, numerical properties or preCICE-related properties.
+In order to change your geometry and set appropriate boundary conditions, you need to modify the source file. The parameter file e.g. `linear_elasticity.prm` is used to set certain properties e.g. material properties, numerical properties or preCICE-related properties.
 
 ## Source code file
 ### Grid generation
