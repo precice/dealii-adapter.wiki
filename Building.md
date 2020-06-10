@@ -1,6 +1,22 @@
 To build the adapter, follow the steps below:
 
-1. Download and compile deal.II (version 9.1 is known to work). A detailed installation instruction is given in the [installation section of the deal.II webpage](https://www.dealii.org/current/readme.html). If you are familiar with CMake and want to stay in sync with the recent development version, you can clone directly the [git repository](https://github.com/dealii/dealii) and follow the steps in the README there.
+1. Download and compile deal.II (version 9.1 is known to work). A detailed installation instruction is given in the [installation section of the deal.II webpage](https://www.dealii.org/current/readme.html). If you are familiar with CMake and want to stay in sync with the recent development version, you can clone directly the [git repository](https://github.com/dealii/dealii) and follow the steps in the README there. For the direct solvers in this examples `UMFPACK` is required. Also, the nonlinear-solver utilizes a shared-memory parallelization. 
+Depending on your version, you can build deal.II with the following command:
+```
+git clone https://github.com/dealii/dealii.git
+mkdir build
+cd build/
+
+cmake \
+    -D CMAKE_BUILD_TYPE="DebugRelease" \
+    -D CMAKE_CXX_FLAGS="-march=native -Wno-array-bounds" \
+    -D DEAL_II_CXX_FLAGS_RELEASE="-O3" \
+    -D DEAL_II_WITH_UMFPACK="ON" \
+    -D DEAL_II_WITH_THREADS="ON" \
+    ../dealii
+
+make -j 10
+```
 
 2. Download and compile preCICE. A detailed installation instruction is given in the [building section of the preCICE wiki](https://github.com/precice/precice/wiki/Building:-Using-CMake). On debian-like systems, you could directly [download and install debian packages](https://github.com/precice/precice/releases/latest).
 
@@ -9,7 +25,8 @@ To build the adapter, follow the steps below:
    git clone --branch=master https://github.com/precice/dealii-adapter.git .
    ```
    Omit the `--branch=master` if you selected the `develop` version in step2.  
-   Building is similar to the example programs, run 
+   Each solver in this repository can be built independently. Therefore, select a directory and build it with
+   `cmake`: 
 
    ```cmake -DDEAL_II_DIR=/path/to/deal.II .``` 
 
@@ -20,8 +37,8 @@ If you want to build a release version, use `make release`. If you want to run a
 
 Note that you need to run `make distclean` if you switch from one to another dimension in order to overwrite the dimension value.
 
-To run the deal.II adapter, copy the executable and parameter file (`parameters.prm`) in your target directory, e.g. `Solid`. Afterwards, create an output directory called `dealii_output`, where this programs stores its simulation result files, and run the executable by:
+To run the deal.II adapter, copy the executable and parameter file (`solver.prm`) in your target directory, e.g. `Solid`. Afterwards, run the executable e.g. by:
 ```
-./coupled_elasto_dynamics path/to/parameters.prm
+./nonlinear_elasticity path/to/nonlinear_elasticity.prm
 ``` 
 Example cases can be found in the [tutorial cases for deal.II coupled with OpenFOAM](https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-deal.II-and-OpenFOAM).
