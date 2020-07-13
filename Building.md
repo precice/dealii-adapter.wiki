@@ -13,10 +13,12 @@ cmake \
     -D DEAL_II_CXX_FLAGS_RELEASE="-O3" \
     -D DEAL_II_WITH_UMFPACK="ON" \
     -D DEAL_II_WITH_THREADS="ON" \
+    -D DEAL_II_COMPONENT_EXAMPLES="OFF" \
     ../dealii
 
 make -j 10
 ```
+We disable building the examples only to significantly reduce the building time and storage needs.
 
 2. Download and compile preCICE. A detailed installation instruction is given in the [building section of the preCICE wiki](https://github.com/precice/precice/wiki/Building:-Using-CMake). On debian-like systems, you could directly [download and install debian packages](https://github.com/precice/precice/releases/latest).
 
