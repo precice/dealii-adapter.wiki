@@ -1,6 +1,6 @@
 To build the adapter, follow the steps below:
 
-1. Download and compile deal.II (version 9.1 is known to work). A detailed installation instruction is given in the [installation section of the deal.II webpage](https://www.dealii.org/current/readme.html). If you are familiar with CMake and want to stay in sync with the recent development version, you can clone directly the [git repository](https://github.com/dealii/dealii) and follow the steps in the README there. For the direct solvers in this examples `UMFPACK` is required. Also, the nonlinear-solver utilizes a shared-memory parallelization. 
+1. Download and compile deal.II >= 9.2 (check a [separate branch for 9.1](https://github.com/precice/dealii-adapter/tree/dealii-9.1) - please upgrade soon). A detailed installation instruction is given in the [installation section of the deal.II webpage](https://www.dealii.org/current/readme.html). If you are familiar with CMake and want to stay in sync with the recent development version, you can clone directly the [git repository](https://github.com/dealii/dealii) and follow the steps in the README there. For the direct solvers in this examples `UMFPACK` is required. Also, the nonlinear-solver utilizes a shared-memory parallelization. 
 Depending on your version, you can build deal.II with the following command:
 ```
 git clone https://github.com/dealii/dealii.git
