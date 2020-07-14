@@ -69,7 +69,7 @@ If you have deal.II and preCICE globally installed in your system, and want a 2D
 
 1. Clone the repository:
    ```bash
-   git clone --branch=master https://github.com/precice/dealii-adapter.git
+   git clone https://github.com/precice/dealii-adapter.git
    ```
     
 2. Each solver in this repository can be built independently. Therefore, get into the directory of a solver and configure it with
