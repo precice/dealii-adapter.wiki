@@ -54,7 +54,7 @@ Detailed installation instructions are given in the [installation section of the
 
 ## Get preCICE
 
-[Get preCICE](https://github.com/precice/precice/wiki/Get-preCICE) from [binary packages](https://github.com/precice/precice/releases/latest), or [build it from source](https://github.com/precice/precice/wiki/Building:-Using-CMake).
+[Get preCICE](https://github.com/precice/precice/wiki/Get-preCICE), e.g. from [binary packages](https://github.com/precice/precice/releases/latest), or [build it from source](https://github.com/precice/precice/wiki/Building:-Using-CMake).
 
 ## Build the adapter
 
