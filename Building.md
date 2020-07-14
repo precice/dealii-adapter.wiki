@@ -8,11 +8,17 @@ You can find also [more download options on the deal.II website](https://dealii.
 
 ### Binary packages
 
+<details><summary>The easy & quick option! (if available) (...)</summary>
+
 deal.II is available in several Linux distribution. For example, if you are using Ubuntu, you can get the [`libdeal.ii-dev`](https://packages.ubuntu.com/search?keywords=libdeal.ii-dev) package (latest available in Ubuntu 20.04: v9.1.1):
 ```bash
 sudo apt install libdeal.ii-dev
 ```
+</details>
+
 ### Building from source
+
+<details><summary>The pro option! (takes longer) (...)</summary>
 
 Get the latest release from the [deal.II repository](https://github.com/dealii/dealii) and build using CMake:
 ```bash
@@ -51,6 +57,7 @@ make -j 4
 </details>
 
 Detailed installation instructions are given in the [installation section of the deal.II webpage](https://www.dealii.org/current/readme.html).
+</details>
 
 ## Get preCICE
 
