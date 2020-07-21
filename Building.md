@@ -10,7 +10,7 @@ You can find also [more download options on the deal.II website](https://dealii.
 
 <details><summary>The easy & quick option! (if available) (...)</summary>
 
-deal.II is available in several Linux distribution. For example, if you are using Ubuntu, you can get the [`libdeal.ii-dev`](https://packages.ubuntu.com/search?keywords=libdeal.ii-dev) package (latest available in Ubuntu 20.04: v9.1.1):
+deal.II is available in several Linux distribution. For example, if you are using Ubuntu, you can get the [`libdeal.ii-dev`](https://packages.ubuntu.com/search?keywords=libdeal.ii-dev) package (see also the [backports ppa](https://launchpad.net/~ginggs/+archive/ubuntu/deal.ii-9.2.0-backports):
 ```bash
 sudo apt install libdeal.ii-dev
 ```
