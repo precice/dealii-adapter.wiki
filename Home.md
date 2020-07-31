@@ -14,6 +14,10 @@ _The dealii-adapter including this wiki is new, please [give us your feedback!](
 
 5. [Configure this adapter for your own case](https://github.com/precice/dealii-adapter/wiki/Configure-your-own-case)
 
+6. [How is the coupling mesh defined?](https://github.com/precice/dealii-adapter/wiki/Coupling-Meshes-in-deal.II)
+
+7. [Limitations](https://github.com/precice/dealii-adapter/wiki/Limitations)
+
 ## General Information
 
 #### What is deal.II ?
