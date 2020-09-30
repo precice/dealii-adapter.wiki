@@ -72,7 +72,7 @@ If you have deal.II and preCICE globally installed in your system, and want a 2D
    git clone https://github.com/precice/dealii-adapter.git
    ```
     
-2. Each solver in this repository can be built independently. Therefore, get into the directory of a solver and configure it with
+2. Each solver in this repository can be built independently. Therefore, get into the directory of a solver (e.g. `cd linear_elasticity/`) and configure it with
    `cmake`: 
    - If you have deal.II installed globally in your system:
    ```
